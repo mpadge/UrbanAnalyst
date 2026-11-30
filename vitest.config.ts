@@ -2,10 +2,16 @@ import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import path from 'path'
 
+// Node's built-in Web Storage shadows jsdom's `localStorage`, so disable it in
+// test workers. Older Node versions don't recognise the flag.
+const noWebStorage = '--no-experimental-webstorage'
+const execArgv = process.allowedNodeEnvironmentFlags.has(noWebStorage) ? [noWebStorage] : []
+
 export default defineConfig({
   plugins: [react()],
   test: {
     environment: 'jsdom',
+    execArgv,
     globals: true,
     setupFiles: ['./vitest.setup.ts'],
     include: ['**/*.{test,spec}.{ts,tsx}'],
