@@ -40,7 +40,7 @@
         "react-dom": "^19.3.1",
         "react-map-gl": "^7.1.7",
         "react-select": "^5.10.2",
-        "sharp": "^0.34.5",
+        "sharp": "^0.35.6",
         "wasm": "file:pkg"
     },
     "devDependencies": {
@@ -71,7 +71,6 @@
     },
     "allowScripts": {
         "esbuild@0.27.2": true,
-        "sharp@0.34.5": true,
         "unrs-resolver@1.11.1": true,
         "wasm-pack@0.15.0": true
     }
